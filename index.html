@@ -1,0 +1,4289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2d5a44">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no,date=no,email=no,address=no">
+  <!-- Preconnect para recursos críticos — reduz latência em redes LATAM -->
+  <link rel="preconnect" href="https://media.atomicatpages.net" crossorigin>
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+  <link rel="dns-prefetch" href="//walking.yoga">
+  <link rel="dns-prefetch" href="//ipapi.co">
+  <title>El Método de Caminata Asiático</title>
+
+  <!-- Google Fonts: Modern & Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1307686124750391');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1307686124750391&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    :root {
+      --green: #B02D6A;
+      /* Pink/Magenta */
+      --green-dark: #8a2353;
+      --green-light: #f7eaf0;
+      --gold: #c5a059;
+      /* Premium Gold */
+      --text: #1a1a1a;
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --red: #c0392b;
+      --yellow: #f1c40f;
+      --orange: #e67e22;
+      --safe-top: env(safe-area-inset-top);
+      --safe-bottom: env(safe-area-inset-bottom)
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeSpeed
+    }
+
+    button,
+    a {
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+    }
+
+    /* ===== SLOW CONNECTION — desativa animações decorativas ===== */
+    .slow-conn .vsl-play-icon,
+    .slow-conn .vsl-cta-btn,
+    .slow-conn [style*="animation"] {
+      animation: none !important
+    }
+
+    .slow-conn .vsl-social-proof img {
+      display: none
+    }
+
+    /* esconde avatares para poupar dados */
+    /* ===== ANDROID ESPECÍFICO ===== */
+    .android input[type=range] {
+      height: 44px
+    }
+
+    /* área de toque maior */
+    /* Active feedback mais rápido no Android (não espera 300ms) */
+    .android .pain-btn:active,
+    .android .dream-btn:active,
+    .android .photo-gender-card:active,
+    .android .age-photo-card:active {
+      opacity: .75;
+      transform: scale(.97)
+    }
+
+    /* Evita text selection acidental ao arramar slider */
+    .android .slider-input {
+      user-select: none;
+      -webkit-user-select: none
+    }
+
+    /* ===== ANDROID PERFORMANCE ===== */
+    /* GPU acceleration para elementos animados */
+    .vsl-cta-btn,
+    .buy-btn,
+    .final-buy-btn,
+    .sticky-cta-btn,
+    .upsell-yes-btn,
+    .vsl-play-icon,
+    .pain-btn,
+    .dream-btn,
+    .photo-gender-card,
+    .age-photo-card {
+      transform: translateZ(0);
+      backface-visibility: hidden
+    }
+
+    /* Contain para seções pesadas — reduz repaints */
+    #sales-section,
+    #quiz-section,
+    #upsell-section,
+    #thankyou-section {
+      contain: layout style
+    }
+
+    /* Imagens: evita layout shift */
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto
+    }
+
+    /* Mínimo 48x48dp em todos botões (WCAG + Android HIG) */
+    button,
+    a[class*="btn"],
+    [onclick] {
+      min-height: 48px;
+      min-width: 48px
+    }
+
+    /* Cursor pointer em mobile melhora feedback */
+    .pain-btn,
+    .dream-btn,
+    .photo-gender-card,
+    .age-photo-card,
+    [onclick] {
+      cursor: pointer
+    }
+
+    /* Scroll suave apenas quando há suporte */
+    @supports (scroll-behavior:smooth) {
+      html {
+        scroll-behavior: smooth
+      }
+    }
+
+    /* ===================== VSL ===================== */
+    #vsl-section {
+      background: #fff;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: var(--safe-top)
+    }
+
+    .vsl-top-bar {
+      width: 100%;
+      background: var(--green);
+      padding: 10px 20px;
+      text-align: center
+    }
+
+    .vsl-top-bar span {
+      color: rgba(255, 255, 255, .9);
+      font-size: 13px;
+      font-weight: 500
+    }
+
+    .vsl-top-bar strong {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    .vsl-wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto
+    }
+
+    /* Brand header */
+    .vsl-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 20px 0
+    }
+
+    .vsl-brand-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px
+    }
+
+    .vsl-brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text)
+    }
+
+    /* Headline acima do vídeo */
+    .vsl-above-headline {
+      padding: 16px 20px 12px;
+      text-align: center
+    }
+
+    .vsl-above-headline h1 {
+      font-size: clamp(20px, 5.5vw, 24px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 6px
+    }
+
+    .vsl-above-headline h1 span {
+      color: var(--green)
+    }
+
+    .vsl-above-sub {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5
+    }
+
+    /* Vídeo */
+    .vsl-video-box {
+      position: relative;
+      width: calc(100% - 32px);
+      max-width: 320px;
+      margin: 0 auto;
+      background: #000;
+      aspect-ratio: 9/16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 2px solid var(--border)
+    }
+
+    .vsl-video-box video,
+    .vsl-video-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      object-fit: cover;
+      border-radius: 14px
+    }
+
+    .vsl-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 2;
+      background: linear-gradient(135deg, #e8f8ef, #d1f0e0);
+      border-radius: 14px
+    }
+
+    .vsl-play-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 4px 20px rgba(61, 184, 122, .25)
+    }
+
+    .vsl-play-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--green);
+      margin-left: 4px
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(61, 184, 122, .4)
+      }
+
+      70% {
+        box-shadow: 0 0 0 16px rgba(61, 184, 122, 0)
+      }
+    }
+
+    @keyframes unmutePulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, .6), 0 4px 20px rgba(0, 0, 0, .3)
+      }
+
+      70% {
+        box-shadow: 0 0 0 18px rgba(255, 255, 255, 0), 0 4px 20px rgba(0, 0, 0, .3)
+      }
+    }
+
+    .vsl-headline {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 6px
+    }
+
+    .vsl-headline span {
+      color: var(--green)
+    }
+
+    .vsl-sub {
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.5
+    }
+
+    /* CTA box */
+    .vsl-cta-box {
+      background: #fff;
+      padding: 16px 20px
+    }
+
+    .vsl-cta-label {
+      color: var(--gray);
+      font-size: 12px;
+      text-align: center;
+      margin-bottom: 10px
+    }
+
+    .vsl-cta-btn {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(61, 184, 122, .4);
+      animation: ctaPulse 2.5s ease-in-out infinite;
+      min-height: 60px;
+      will-change: transform
+    }
+
+    .vsl-cta-btn:active {
+      transform: scale(.97);
+      opacity: .92
+    }
+
+    @keyframes ctaPulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.02)
+      }
+    }
+
+    /* Trust bar */
+    .vsl-trust {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 8px 14px 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .vsl-trust-item {
+      color: var(--gray);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .vsl-trust-item span {
+      font-size: 14px
+    }
+
+    .area-btn {
+      width: 100%;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      min-height: 80px
+    }
+
+    .area-btn img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f1f5f9
+    }
+
+    .area-btn .area-name {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700
+    }
+
+    .area-btn .area-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 2px solid #e5e7eb;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0
+    }
+
+    .area-btn.selected {
+      border-color: #d1d5db;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05)
+    }
+
+    .area-btn.selected .area-check {
+      background: #333;
+      border-color: #333;
+      color: #fff
+    }
+
+    .area-btn.selected .area-check::after {
+      content: '✓';
+      font-size: 14px;
+      font-weight: 900
+    }
+
+    /* Switch Style */
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      cursor: pointer
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #e5e7eb;
+      transition: .4s;
+      border-radius: 34px
+    }
+
+    .slider-toggle:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%
+    }
+
+    input:checked+.slider-toggle {
+      background-color: #333
+    }
+
+    input:checked+.slider-toggle:before {
+      transform: translateX(20px)
+    }
+
+    .switch-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    /* Depoimentos */
+    .vsl-social-proof {
+      background: #fff;
+      padding: 16px 20px;
+      max-width: 480px;
+      width: 100%
+    }
+
+    .vsl-proof-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 12px;
+      text-align: center
+    }
+
+    .vsp-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      background: var(--green-light);
+      border-radius: 12px;
+      padding: 12px
+    }
+
+    .vsp-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid var(--green)
+    }
+
+    .vsp-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%
+    }
+
+    .vsp-text {
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.4
+    }
+
+    .vsp-text strong {
+      color: var(--text);
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      font-weight: 700
+    }
+
+    .vsp-result {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-top: 4px
+    }
+
+    /* ===================== QUIZ ===================== */
+    #quiz-section {
+      display: block;
+      min-height: 100vh;
+      min-height: 100dvh
+    }
+
+    .quiz-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      padding-top: calc(10px + var(--safe-top))
+    }
+
+    .quiz-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .quiz-brand-icon {
+      width: 26px;
+      height: 26px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px
+    }
+
+    .quiz-brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 10px;
+      transition: width .8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: 0%
+    }
+
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      min-width: 40px;
+      text-align: right
+    }
+
+    .quiz-content {
+      padding-top: calc(95px + var(--safe-top));
+      padding-bottom: calc(80px + var(--safe-bottom));
+      max-width: 480px;
+      margin: 0 auto
+    }
+
+    .question-slide {
+      display: none;
+      animation: slideIn 0.5s ease-out forwards;
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .question-slide.active {
+      display: block
+    }
+
+    .question-step {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px
+    }
+
+    .question-text {
+      font-size: clamp(20px, 5.5vw, 23px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px
+    }
+
+    .question-sub {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 22px;
+      line-height: 1.5
+    }
+
+    /* Photo gender cards */
+    .photo-gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .photo-gender-card {
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #f8fafc;
+      padding: 0;
+      width: 100%;
+      position: relative
+    }
+
+    .photo-gender-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05)
+    }
+
+    .photo-gender-card.selected {
+      border-color: var(--green);
+      background: var(--green-light);
+      box-shadow: 0 15px 30px rgba(45, 90, 68, 0.15)
+    }
+
+    .photo-gender-card img {
+      width: 100%;
+      height: clamp(160px, 45vw, 220px);
+      object-fit: cover;
+      object-position: center top;
+      display: block
+    }
+
+    .photo-gender-card .photo-label {
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 13px;
+      text-align: center
+    }
+
+    .photo-gender-card.selected,
+    .photo-gender-card:active {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(61, 184, 122, .3);
+      transform: scale(.98)
+    }
+
+    /* Photo age cards */
+    .age-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    @media(min-width:420px) {
+      .age-photo-grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .age-photo-card {
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .15s;
+      background: #f3f4f6;
+      padding: 0;
+      width: 100%;
+      -webkit-appearance: none
+    }
+
+    .age-photo-card img {
+      width: 100%;
+      height: clamp(100px, 30vw, 150px);
+      object-fit: cover;
+      object-position: center top;
+      display: block
+    }
+
+    .age-photo-card .age-label {
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .age-photo-card.selected,
+    .age-photo-card:active {
+      border-color: var(--green-dark);
+      transform: scale(.97)
+    }
+
+    /* Pain list — Q3 e Q4 */
+    .pain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .pain-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      cursor: pointer;
+      padding: 16px;
+      text-align: left;
+      transition: all .15s;
+      -webkit-appearance: none
+    }
+
+    .pain-btn:active,
+    .pain-btn.selected {
+      border-color: var(--green);
+      background: var(--green-light)
+    }
+
+    .pain-emoji {
+      font-size: 28px;
+      flex-shrink: 0;
+      width: 36px;
+      text-align: center
+    }
+
+    .pain-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4
+    }
+
+    .pain-btn.selected .pain-text {
+      color: var(--green-dark)
+    }
+
+    /* Dream list — Q5 */
+    .dream-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .dream-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      cursor: pointer;
+      padding: 16px;
+      text-align: left;
+      transition: all .15s;
+      -webkit-appearance: none
+    }
+
+    .dream-btn:active,
+    .dream-btn.selected {
+      border-color: var(--green);
+      background: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(61, 184, 122, .15)
+    }
+
+    .dream-icon {
+      font-size: 30px;
+      flex-shrink: 0;
+      width: 38px;
+      text-align: center
+    }
+
+    .dream-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .dream-text strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3
+    }
+
+    .dream-text span {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.4
+    }
+
+    .dream-btn.selected .dream-text strong {
+      color: var(--green-dark)
+    }
+
+    .dream-btn.selected .dream-icon {
+      transform: scale(1.1)
+    }
+
+    /* Goal grid (mantido para compatibilidade) */
+    .goal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .goal-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      cursor: pointer;
+      padding: 20px 14px 16px;
+      text-align: center;
+      transition: all .15s;
+      -webkit-appearance: none;
+      width: 100%
+    }
+
+    .goal-card .gc-icon {
+      font-size: 44px;
+      display: block;
+      margin-bottom: 10px
+    }
+
+    .goal-card .gc-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      line-height: 1.3
+    }
+
+    .goal-card .gc-desc {
+      font-size: 11px;
+      color: var(--gray);
+      line-height: 1.4
+    }
+
+    .goal-card:active,
+    .goal-card.selected {
+      border-color: var(--green);
+      background: var(--green-light)
+    }
+
+    .goal-card.selected .gc-title {
+      color: var(--green-dark)
+    }
+
+    /* Slider */
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px
+    }
+
+    .slider-box {
+      background: var(--green-light);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center
+    }
+
+    .slider-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--green-dark);
+      margin-bottom: 6px
+    }
+
+    .slider-value {
+      font-size: clamp(32px, 9vw, 42px);
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1
+    }
+
+    .slider-unit {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 10px
+    }
+
+    .slider-input {
+      width: 100%;
+      height: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(61, 184, 122, .2);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-x;
+      /* aumenta área de toque no Android */
+      padding: 14px 0;
+      box-sizing: content-box
+    }
+
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(61, 184, 122, .5);
+      border: 3px solid #fff;
+      will-change: transform
+    }
+
+    .slider-input::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      cursor: pointer;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 12px rgba(61, 184, 122, .5)
+    }
+
+    /* Android Chrome range track */
+    .slider-input::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 10px;
+      background: rgba(61, 184, 122, .2)
+    }
+
+    .result-preview {
+      background: linear-gradient(135deg, #1a2e1a, #2d5a2d);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px
+    }
+
+    .rp-label {
+      font-size: 12px;
+      color: #9dc9b0;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px
+    }
+
+    .rp-number {
+      font-size: clamp(44px, 13vw, 60px);
+      font-weight: 900;
+      color: #7ddc9e;
+      line-height: 1
+    }
+
+    .rp-sub {
+      font-size: 14px;
+      color: #9dc9b0;
+      margin-top: 4px
+    }
+
+    .continue-btn {
+      width: 100%;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(61, 184, 122, .35);
+      min-height: 60px
+    }
+
+    .continue-btn:active {
+      transform: scale(.98);
+      opacity: .9
+    }
+
+    /* ===================== LOADING ===================== */
+    #loading-section {
+      display: none;
+      min-height: 100vh;
+      min-height: 100dvh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: calc(40px + var(--safe-top));
+      padding-bottom: 40px;
+      padding-left: 20px;
+      padding-right: 20px;
+      text-align: center;
+      background: #fff
+    }
+
+    .loading-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 48px
+    }
+
+    .loading-brand-icon {
+      font-size: 22px
+    }
+
+    .loading-brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .loading-ring-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 28px
+    }
+
+    .loading-ring-wrap svg {
+      transform: rotate(-90deg)
+    }
+
+    .loading-ring-bg {
+      fill: none;
+      stroke: #e5e7eb;
+      stroke-width: 10
+    }
+
+    .loading-ring-fill {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 502;
+      stroke-dashoffset: 502;
+      transition: stroke-dashoffset .5s ease
+    }
+
+    .loading-pct-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--green)
+    }
+
+    .loading-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 32px
+    }
+
+    .loading-steps {
+      list-style: none;
+      text-align: left;
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .loading-step {
+      font-size: 15px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: color .3s
+    }
+
+    .loading-step.done {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .loading-step .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all .3s
+    }
+
+    .loading-step.done .check {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      font-size: 12px
+    }
+
+    /* ===================== SALES ===================== */
+    #sales-section {
+      display: none;
+      background: #fff
+    }
+
+    .urgency-bar {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .hero {
+      padding: 28px 20px 20px;
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 14px
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 6vw, 28px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 10px
+    }
+
+    .hero-title .kg {
+      font-size: clamp(40px, 12vw, 56px);
+      color: var(--green);
+      display: inline-block;
+      line-height: 1
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 6px
+    }
+
+    .big-result-box {
+      margin: 0 20px 24px;
+      background: linear-gradient(135deg, #e8f8ef, #d0f0e0);
+      border: 2px solid var(--green);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .brb-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      letter-spacing: .5px;
+      margin-bottom: 14px;
+      text-align: center
+    }
+
+    .brb-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px
+    }
+
+    .brb-stat {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center
+    }
+
+    .brb-val {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1
+    }
+
+    .brb-label {
+      font-size: 10px;
+      color: var(--gray);
+      margin-top: 3px;
+      line-height: 1.3
+    }
+
+    .brb-label strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 700
+    }
+
+    /* Mechanism section */
+    .mechanism {
+      background: #f9fafb;
+      padding: 28px 20px
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      text-align: center;
+      padding: 0;
+      margin-bottom: 6px;
+      line-height: 1.3
+    }
+
+    .section-title span {
+      color: var(--green)
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--gray);
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.5
+    }
+
+    .mechanism-steps {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .mstep {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .06)
+    }
+
+    .mstep-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .mstep-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 3px
+    }
+
+    .mstep-desc {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.4
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 28px 20px
+    }
+
+    .tlist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto
+    }
+
+    .tcard {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 16px;
+      border-left: 4px solid var(--green)
+    }
+
+    .tstars {
+      color: var(--yellow);
+      font-size: 13px;
+      margin-bottom: 5px
+    }
+
+    .ttext {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 8px
+    }
+
+    .tauthor {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .tavatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .tname {
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .tloc {
+      font-size: 11px;
+      color: var(--gray)
+    }
+
+    .tresult {
+      font-size: 11px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 3px;
+      display: inline-block
+    }
+
+    /* Offer box */
+    .offer-section {
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #f0fdf4, #fff);
+      text-align: center
+    }
+
+    .offer-box {
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 4px 24px rgba(61, 184, 122, .15)
+    }
+
+    .offer-tag {
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 14px;
+      text-transform: uppercase
+    }
+
+    .offer-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.3
+    }
+
+    .offer-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 16px
+    }
+
+    .offer-list li {
+      font-size: 13px;
+      color: var(--text);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .offer-list li:last-child {
+      border: none
+    }
+
+    .price-old {
+      font-size: 15px;
+      color: var(--gray);
+      text-decoration: line-through;
+      margin-bottom: 2px
+    }
+
+    .price-new {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 2px
+    }
+
+    .price-new sup {
+      font-size: 22px;
+      vertical-align: super
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 14px
+    }
+
+    .price-note strong {
+      color: var(--red)
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .cd-unit {
+      background: var(--text);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      min-width: 52px
+    }
+
+    .cd-num {
+      font-size: 24px;
+      font-weight: 800;
+      display: block;
+      line-height: 1
+    }
+
+    .cd-label {
+      font-size: 9px;
+      color: #aaa;
+      text-transform: uppercase
+    }
+
+    .cd-sep {
+      font-size: 22px;
+      font-weight: 800;
+      padding-top: 8px
+    }
+
+    .buy-btn {
+      display: block;
+      width: 100%;
+      padding: 22px 20px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      margin: 14px 0 6px;
+      box-shadow: 0 4px 20px rgba(61, 184, 122, .4);
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: -.3px;
+      -webkit-appearance: none;
+      min-height: 64px;
+      will-change: transform
+    }
+
+    .buy-btn:active {
+      transform: scale(.97)
+    }
+
+    .buy-sub {
+      font-size: 11px;
+      color: var(--gray);
+      margin-bottom: 14px
+    }
+
+    .guarantee {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--green-light);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left
+    }
+
+    .guarantee-icon {
+      font-size: 28px;
+      min-width: 36px
+    }
+
+    .guarantee-text {
+      font-size: 12px;
+      color: var(--green-dark);
+      line-height: 1.4
+    }
+
+    .guarantee-text strong {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 1px
+    }
+
+    .payment-icons {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap
+    }
+
+    .pi {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--gray);
+      font-weight: 600
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 24px 20px;
+      background: #f9fafb
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 8px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      cursor: pointer
+    }
+
+    .faq-q {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-top: 8px;
+      display: none
+    }
+
+    .faq-a.open {
+      display: block
+    }
+
+    .faq-toggle {
+      font-size: 18px;
+      color: var(--green);
+      min-width: 18px;
+      text-align: center
+    }
+
+    /* Final CTA */
+    .final-cta {
+      padding: 32px 20px;
+      background: linear-gradient(135deg, #1a2e1a, #2d5a2d);
+      text-align: center
+    }
+
+    .final-cta-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.3
+    }
+
+    .final-cta-sub {
+      font-size: 14px;
+      color: #9dc9b0;
+      margin-bottom: 20px;
+      line-height: 1.5
+    }
+
+    .final-buy-btn {
+      display: block;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(61, 184, 122, .4);
+      text-decoration: none;
+      text-align: center
+    }
+
+    .footer {
+      padding: 18px;
+      padding-bottom: calc(18px + var(--safe-bottom));
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray);
+      background: #fff;
+      border-top: 1px solid var(--border)
+    }
+
+    .footer a {
+      color: var(--gray);
+      text-decoration: none
+    }
+
+    .footer p {
+      margin: 3px 0
+    }
+
+    /* ===== FACEBOOK BANNER ===== */
+    .fb-banner {
+      width: 100%;
+      background: #c0392b;
+      padding: 11px 20px;
+      text-align: center
+    }
+
+    .fb-banner-text {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4
+    }
+
+    .fb-banner-text span {
+      color: #FFD700;
+      font-weight: 800
+    }
+
+    /* ===== SEÇÃO DE COMENTÁRIOS ESTILO FACEBOOK ===== */
+    .fb-comments-section {
+      font-family: Roboto, sans-serif;
+      font-size: 16px;
+      color: #000;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 8px 8px 0;
+      border-radius: 12px;
+      background: transparent
+    }
+
+    .fb-header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e9ebee;
+      margin-bottom: 0
+    }
+
+    .fb-header-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000
+    }
+
+    .fb-comment-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 12px
+    }
+
+    .fb-comment-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px
+    }
+
+    .fb-avatar {
+      flex-shrink: 0
+    }
+
+    .fb-avatar-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 0;
+      display: block
+    }
+
+    .fb-avatar-small {
+      width: 36px !important;
+      height: 36px !important
+    }
+
+    .fb-comment-body {
+      flex: 1
+    }
+
+    .fb-comment-text {
+      margin-bottom: 0
+    }
+
+    .fb-user-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #385898;
+      margin-bottom: 0
+    }
+
+    .fb-comment-content {
+      font-size: 14px;
+      font-weight: 400;
+      color: #1c1e21;
+      margin: 4px 0 6px
+    }
+
+    .fb-actions {
+      display: flex;
+      flex-direction: row
+    }
+
+    .fb-actions-left {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px
+    }
+
+    .fb-action-btn {
+      font-size: 12px;
+      font-weight: 400;
+      color: #4267b2;
+      cursor: pointer
+    }
+
+    .fb-action-btn:hover {
+      text-decoration: underline
+    }
+
+    .fb-dot {
+      font-size: 12px;
+      color: #000;
+      margin: 0
+    }
+
+    .fb-likes-count {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px
+    }
+
+    .fb-like-icon {
+      width: 14px;
+      height: 14px
+    }
+
+    .fb-likes-count span {
+      font-size: 12px;
+      font-weight: 400;
+      color: #1c1e21
+    }
+
+    .fb-time {
+      font-size: 12px;
+      font-weight: 400;
+      color: #90949c
+    }
+
+    .fb-reply-wrap {
+      margin-left: 48px;
+      padding-left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .fb-footer {
+      border-top: 1px solid #e9ebee;
+      padding: 8px 0
+    }
+
+    .fb-footer-inner {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px
+    }
+
+    .fb-footer-logo {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0
+    }
+
+    .fb-footer-text {
+      font-size: 11px;
+      color: #385898;
+      margin: 0
+    }
+
+    /* ===== STICKY BOTTOM CTA (mobile) ===== */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, .95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      padding-bottom: calc(12px + var(--safe-bottom));
+      border-top: 1px solid #222;
+      transform: translateY(100%);
+      transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+      will-change: transform
+    }
+
+    .sticky-cta.visible {
+      transform: translateY(0)
+    }
+
+    .sticky-cta-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .sticky-cta-text {
+      flex: 1;
+      min-width: 0
+    }
+
+    .sticky-cta-title {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .sticky-cta-price {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .sticky-cta-btn {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 50px;
+      text-decoration: none;
+      display: flex;
+      align-items: center
+    }
+
+    .sticky-cta-btn:active {
+      transform: scale(.97)
+    }
+
+    /* ===================== UPSELL ===================== */
+    #upsell-section {
+      display: none;
+      background: #fff;
+      min-height: 100vh
+    }
+
+    .upsell-urgency {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4
+    }
+
+    .upsell-hero {
+      padding: 28px 20px 20px;
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto
+    }
+
+    .upsell-wait {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--red);
+      margin-bottom: 8px
+    }
+
+    .upsell-headline {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 12px
+    }
+
+    .upsell-headline span {
+      color: var(--green)
+    }
+
+    .upsell-sub {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 20px
+    }
+
+    .upsell-box {
+      background: linear-gradient(135deg, #1a2e1a, #2d5a2d);
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 440px;
+      margin: 0 20px 24px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .upsell-box-title {
+      color: #7ddc9e;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 14px;
+      text-align: center
+    }
+
+    .upsell-includes {
+      list-style: none;
+      margin-bottom: 0
+    }
+
+    .upsell-includes li {
+      color: #d1fae5;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4
+    }
+
+    .upsell-includes li:last-child {
+      border: none
+    }
+
+    .upsell-includes li .ui-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .upsell-price-wrap {
+      text-align: center;
+      padding: 24px 20px 16px;
+      max-width: 440px;
+      margin: 0 auto
+    }
+
+    .upsell-old-price {
+      font-size: 16px;
+      color: var(--gray);
+      text-decoration: line-through;
+      margin-bottom: 4px
+    }
+
+    .upsell-price {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 4px
+    }
+
+    .upsell-price sup {
+      font-size: 22px;
+      vertical-align: super
+    }
+
+    .upsell-price-note {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 16px
+    }
+
+    .upsell-yes-btn {
+      display: block;
+      width: calc(100% - 40px);
+      max-width: 400px;
+      margin: 0 auto 10px;
+      padding: 22px 20px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(61, 184, 122, .4);
+      text-decoration: none;
+      -webkit-appearance: none;
+      min-height: 64px
+    }
+
+    .upsell-yes-btn:active {
+      transform: scale(.97)
+    }
+
+    .upsell-no-btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--gray);
+      cursor: pointer;
+      text-decoration: underline;
+      max-width: 400px;
+      margin: 0 auto 24px;
+      background: none;
+      border: none
+    }
+
+    .upsell-proof {
+      padding: 20px;
+      background: #f9fafb;
+      text-align: center;
+      max-width: 440px;
+      margin: 0 auto 24px;
+      border-radius: 16px;
+      width: calc(100% - 40px)
+    }
+
+    .upsell-proof-text {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 8px
+    }
+
+    .upsell-proof-author {
+      font-size: 12px;
+      color: var(--green-dark);
+      font-weight: 700
+    }
+
+    /* ===================== YOGA-GO PREMIUM COMPONENTS ===================== */
+    .yg-hero {
+      background: #fff;
+      padding: 0 0 32px;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .yg-ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: #eee;
+      margin-bottom: 24px;
+    }
+
+    .yg-ba-item {
+      position: relative;
+      background: #fff;
+    }
+
+    .yg-ba-img {
+      width: 100%;
+      display: block;
+    }
+
+    .yg-ba-label {
+      position: absolute;
+      top: 12px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .yg-ba-label.before {
+      left: 12px;
+      background: #eee;
+      color: #666;
+    }
+
+    .yg-ba-label.after {
+      right: 12px;
+      background: var(--green);
+      color: #fff;
+    }
+
+    .yg-ba-weight {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .yg-ba-weight-card {
+      display: inline-block;
+      background: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .yg-ba-weight-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .yg-ba-weight-label {
+      display: block;
+      font-size: 9px;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    .yg-pricing-stack {
+      padding: 0 20px 32px;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .yg-pricing-card {
+      border: 1.5px solid #eee;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .yg-pricing-card.popular {
+      border-color: var(--orange);
+      background: #fffef0;
+    }
+
+    .yg-pricing-card.selected {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .yg-popular-tag {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .yg-radio {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #ddd;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yg-pricing-card.selected .yg-radio {
+      border-color: var(--green);
+    }
+
+    .yg-radio::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--green);
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.2s;
+    }
+
+    .yg-pricing-card.selected .yg-radio::after {
+      transform: scale(1);
+    }
+
+    .yg-plan-info {
+      flex: 1;
+    }
+
+    .yg-plan-name {
+      font-size: 15px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .yg-plan-sub {
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .yg-plan-price {
+      text-align: right;
+    }
+
+    .yg-price-main {
+      font-size: 18px;
+      font-weight: 900;
+      display: block;
+    }
+
+    .yg-price-old {
+      font-size: 11px;
+      color: var(--gray);
+      text-decoration: line-through;
+    }
+
+    .yg-deliverables {
+      padding: 40px 20px;
+      background: #fff;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .yg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .yg-grid-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .yg-grid-val {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      display: block;
+    }
+
+    .yg-grid-label {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.3;
+    }
+
+    .yg-mockup-section {
+      padding: 40px 20px;
+      text-align: center;
+      background: #f9fafb;
+    }
+
+    .yg-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .yg-badges img {
+      height: 32px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== VSL ===================== -->
+  <div id="vsl-section">
+    <!-- Banner vermelho de seleção -->
+    <div class="fb-banner">
+      <div class="fb-banner-text">Tú y algunas personas de <span id="userCity">tu ciudad</span> fueron seleccionadas
+        para ver esta presentación.</div>
+    </div>
+    <div class="vsl-wrap">
+
+      <!-- Brand -->
+      <div class="vsl-brand">
+        <div class="vsl-brand-name">Caminata Asiática</div>
+      </div>
+
+      <!-- Headline acima do vídeo -->
+      <div class="vsl-above-headline">
+        <h1>El video que <span>ninguna app de dieta</span> quiere que veas — especialmente después de los 40</h1>
+        <div class="vsl-above-sub">Mira los 90 segundos completos. Muchas mujeres dicen que fue el momento en que todo
+          cambió.</div>
+      </div>
+
+      <!-- VIDEO -->
+      <div class="vsl-video-box" id="vslVideoBox">
+        <video id="vslVideo" muted playsinline preload="metadata" x-webkit-airplay="deny"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;object-fit:cover;border-radius:14px"></video>
+        <!-- Botão unmute — centro da tela -->
+        <div id="unmuteBtn" onclick="unmuteVSL()"
+          style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px">
+          <!-- Círculo pulsante -->
+          <div
+            style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,255,255,0.6);animation:unmutePulse 2s ease-in-out infinite">
+            <span style="font-size:30px">🔊</span>
+          </div>
+          <!-- Label -->
+          <div
+            style="background:rgba(0,0,0,0.7);color:#fff;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:800;white-space:nowrap;backdrop-filter:blur(6px);letter-spacing:0.2px">
+            Toca para activar el sonido
+          </div>
+        </div>
+      </div>
+
+      <!-- URGÊNCIA: vagas limitadas -->
+      <div
+        style="background:#fff8e1;border:1.5px solid #f59e0b;border-radius:12px;margin:14px 16px 0;padding:10px 14px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px;flex-shrink:0">⚠️</span>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:.4px">Plazas
+            limitadas para <span id="urgCity">tu ciudad</span></div>
+          <div style="font-size:11px;color:#78350f;margin-top:2px">Esta página se retira al completar <strong
+              id="spotsLeft">47</strong> cupos disponibles hoy</div>
+        </div>
+      </div>
+
+      <div class="vsl-cta-box">
+        <div class="vsl-cta-label">👇 Responde 6 preguntas y descubre tu plan personal</div>
+        <button class="vsl-cta-btn" onclick="startQuiz()">
+          Ver cuánto puedo perder — Es gratis →
+        </button>
+      </div>
+
+      <div class="vsl-trust">
+        <div class="vsl-trust-item"><span>🔒</span> 100% gratis</div>
+        <div class="vsl-trust-item"><span>⚡</span> Resultado en 30 seg</div>
+        <div class="vsl-trust-item"><span>🚫</span> Sin suscripción</div>
+      </div>
+
+      <!-- ===== COMO VISTO EN (Media logos LATAM) ===== -->
+      <div style="padding:14px 20px 18px;text-align:center;border-bottom:1px solid var(--border)">
+        <div
+          style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">
+          Como visto en</div>
+        <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap">
+
+          <!-- TELEVISA -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Logotipo_de_Televisa.svg" alt="Televisa"
+            height="24" loading="lazy" decoding="async" style="object-fit:contain;max-width:75px">
+
+          <!-- UNIVISIÓN -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Logo_Univision_2019.svg" alt="Univisión"
+            height="24" loading="lazy" decoding="async" style="object-fit:contain;max-width:75px">
+
+          <!-- CNN en Español -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Logo_de_CNN_en_Espa%C3%B1ol_%282010-2015%29.svg"
+            alt="CNN en Español" height="24" loading="lazy" decoding="async" style="object-fit:contain;max-width:85px">
+
+          <!-- TV Azteca -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Logotipo_de_TV_Azteca.png" alt="TV Azteca"
+            height="24" loading="lazy" decoding="async" style="object-fit:contain;max-width:75px">
+
+        </div>
+      </div>
+
+      <!-- ===== COMENTÁRIOS ESTILO FACEBOOK ===== -->
+      <div class="fb-comments-section">
+        <div class="fb-header">
+          <p class="fb-header-text">Mostrando 9 de 322 comentarios</p>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/mIYEGh0473622.png"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Marina Rodríguez</div>
+                <div class="fb-comment-content"><span>Llevaba años luchando con mi peso y nada me funcionaba… vi este
+                    método de el truco del yoga y en una semana ya se me fue la hinchazón por completo 😳✨ ¡No puedo
+                    creer lo rápido que funciona!</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>38</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">23 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/FinbEJ8278620.jpeg"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Laura Morales</div>
+                <div class="fb-comment-content"><span>Al principio pensé que era otra estafa más 😅 pero igual decidí
+                    probar… hoy es mi tercer día y mi barriga ya se ve mucho menos inflamada. Hasta duermo mejor 🥰 ¡Muy
+                    bueno!</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>42</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">12 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/IMWjSu7121695.png"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Carla Hernández</div>
+                <div class="fb-comment-content"><span>Chicas, llevo probando la rutina desde el lunes y ya siento mi
+                    abdomen súper desinflamado 😍🔥 No pensé que algo tan simple funcionara así.</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>59</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">14 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/qxQxeQ6852684.jpeg"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Daniela Ramírez</div>
+                <div class="fb-comment-content"><span>No sé… me suena a lo mismo de siempre 😒 pura publicidad, seguro
+                    no funciona y después ni responden los mensajes.</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>29</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">14 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fb-reply-wrap">
+            <div class="fb-comment-row">
+              <div class="fb-avatar">
+                <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/tvIfkH1803119.jpeg"
+                  alt="" class="fb-avatar-img fb-avatar-small" width="36" height="36">
+              </div>
+              <div class="fb-comment-body">
+                <div class="fb-comment-text">
+                  <div class="fb-user-name">Carolina López</div>
+                  <div class="fb-comment-content"><span>Yo pensaba igual 😅 pero lo probé porque ya no sabía qué hacer
+                      con mi ansiedad y el peso. Hoy es el sexto día y ya bajé 3,7 kg 🤩💚 duermo mejor, no me siento
+                      hinchada… de verdad me sorprendió.</span></div>
+                </div>
+                <div class="fb-actions">
+                  <div class="fb-actions-left">
+                    <div class="fb-action-btn">Me gusta</div>
+                    <p class="fb-dot">·</p>
+                    <div class="fb-action-btn">Responder</div>
+                    <div class="fb-likes-count">
+                      <p class="fb-dot">·</p>
+                      <img class="fb-like-icon"
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                        alt="likes">
+                      <span>46</span>
+                    </div>
+                    <p class="fb-dot">·</p>
+                    <div class="fb-time">8 m</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/uSMhyk5737338.jpeg"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Antonela Alderete</div>
+                <div class="fb-comment-content"><span>¡Muy bueno! Luché años con mi peso, gasté mucho en dietas y nada
+                    funcionaba. Después encontré este plan de el truco del yoga… en pocos días sentí mi cuerpo más
+                    liviano. ¡Gracias!💖💗</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>36</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">18 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/qScGcF5669181.jpeg"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Natalia Fajardo</div>
+                <div class="fb-comment-content"><span>Chicas, funciona de verdad ☑️ Sigo la rutina todas las noches
+                    antes de dormir y mi barriga bajó muchísimo. Me siento más segura conmigo misma 🤩💚</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>21</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">5 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/qfQrpR5625081.png"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">Maria Elena Fernández</div>
+                <div class="fb-comment-content"><span>Solo con leer los comentarios ya me animé 😍 Estoy segura de que
+                    voy a lograr bajar de peso. Lo voy a probar ahora mismo, ¡me lo merezco! 💚✨</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>23</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">9 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-comment-wrap">
+          <div class="fb-comment-row">
+            <div class="fb-avatar">
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/oBKlsC5771303.png"
+                alt="" class="fb-avatar-img" width="48" height="48">
+            </div>
+            <div class="fb-comment-body">
+              <div class="fb-comment-text">
+                <div class="fb-user-name">José Carlos Coronado</div>
+                <div class="fb-comment-content"><span>¡Increíble! Empecé a usar el plan hace 10 días y ya bajé 3,1 kg
+                    sin pasar hambre. ¡Funciona de verdad! 👏🔥</span></div>
+              </div>
+              <div class="fb-actions">
+                <div class="fb-actions-left">
+                  <div class="fb-action-btn">Me gusta</div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-action-btn">Responder</div>
+                  <div class="fb-likes-count">
+                    <p class="fb-dot">·</p>
+                    <img class="fb-like-icon"
+                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Facebook_like_thumb.png/240px-Facebook_like_thumb.png"
+                      alt="likes">
+                    <span>59</span>
+                  </div>
+                  <p class="fb-dot">·</p>
+                  <div class="fb-time">52 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fb-footer">
+          <div class="fb-footer-inner">
+            <svg class="fb-footer-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14">
+              <path fill="#1877F2"
+                d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+            </svg>
+            <p class="fb-footer-text">Necesitas iniciar sesión para comentar.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== QUIZ ===================== -->
+  <div id="quiz-section">
+    <div class="quiz-header">
+      <div class="quiz-brand">
+        <div class="quiz-brand-name">Caminata Asiática</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-pct" id="progressPct">0%</div>
+      </div>
+    </div>
+
+    <div class="quiz-content">
+
+      <!-- INTRO -->
+      <div class="question-slide active" data-step="1">
+        <div style="text-align:center; padding:10px 0 20px;">
+          <h1 style="font-size:28px; line-height:1.2; margin-bottom:12px; font-weight:800;">¡Bienvenida! Vamos a crear
+            tu <span style="color:var(--green)">Protocolo de Caminata Asiática</span></h1>
+          <p style="color:var(--gray); font-size:16px; margin-bottom:24px; line-height:1.5;">Analizaremos tu perfil para
+            ver si este método ancestral es compatible con tu metabolismo.</p>
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&h=250&q=80"
+            style="width:100%; border-radius:20px; margin-bottom:24px; box-shadow:0 12px 30px rgba(45,90,68,0.15); border:1px solid rgba(0,0,0,0.05);"
+            alt="Caminata">
+          <button class="continue-btn" onclick="nextQ(1)"
+            style="width:100%; padding:22px; font-size:19px; font-weight:800; border-radius:16px; background:linear-gradient(135deg, var(--green), var(--green-dark)); color:#fff; border:none; cursor:pointer; box-shadow:0 10px 25px rgba(45,90,68,0.25);">COMENZAR
+            ANÁLISIS →</button>
+        </div>
+      </div>
+
+      <!-- Q2: EDAD -->
+      <div class="question-slide" data-step="2">
+        <div class="question-step">Paso 2 de 9</div>
+        <div class="question-text">¿Cuántos años tienes?</div>
+        <div class="question-sub">Cada etapa de la vida tiene un metabolismo diferente — ajustamos el plan al tuyo</div>
+        <div class="age-photo-grid" id="ageGrid">
+          <button class="age-photo-card" onclick="selectAge(this,'18-29')">
+            <img id="aImg0"
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&h=200&q=80"
+              alt="18-29" loading="lazy">
+            <div class="age-label">18-29 <span>›</span></div>
+          </button>
+          <button class="age-photo-card" onclick="selectAge(this,'30-39')">
+            <img id="aImg1"
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80"
+              alt="30-39" loading="lazy">
+            <div class="age-label">30-39 <span>›</span></div>
+          </button>
+          <button class="age-photo-card" onclick="selectAge(this,'40-49')">
+            <img id="aImg2"
+              src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&h=200&q=80"
+              alt="40-49" loading="lazy">
+            <div class="age-label">40-49 <span>›</span></div>
+          </button>
+          <button class="age-photo-card" onclick="selectAge(this,'50+')">
+            <img id="aImg3"
+              src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&h=200&q=80"
+              alt="50+" loading="lazy">
+            <div class="age-label">50+ <span>›</span></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Q3: ÁREAS-ALVO (Rediseño Harna) -->
+      <div class="question-slide" data-step="3">
+        <div class="question-step" style="margin-bottom:8px;">Paso 3 de 9</div>
+        <div class="question-text" style="font-size:28px;">¿Qué áreas te preocupan más?</div>
+        <div class="question-sub" style="margin-bottom:20px;">Selecciona todas las que apliquen</div>
+
+        <!-- Toggle All -->
+        <div class="switch-wrap" onclick="document.getElementById('allBodyToggle').click()">
+          <label class="switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="allBodyToggle" onchange="toggleAllAreas(this)">
+            <span class="slider-toggle"></span>
+          </label>
+          <span class="switch-label">Mejorar todo el cuerpo</span>
+        </div>
+
+        <div id="targetAreasList">
+          <button class="area-btn" onclick="toggleArea(this, 'Papada')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/double.png"
+              alt="Papada">
+            <span class="area-name">Papada</span>
+            <div class="area-check"></div>
+          </button>
+          <button class="area-btn" onclick="toggleArea(this, 'Brazos flácidos')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/arms.png"
+              alt="Brazos">
+            <span class="area-name">Brazos flácidos</span>
+            <div class="area-check"></div>
+          </button>
+          <button class="area-btn" onclick="toggleArea(this, 'Pechos caídos')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/breasts.png"
+              alt="Pechos">
+            <span class="area-name">Pechos caídos</span>
+            <div class="area-check"></div>
+          </button>
+          <button class="area-btn" onclick="toggleArea(this, 'Grasa abdominal')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/belly.png"
+              alt="Abdomen">
+            <span class="area-name">Grasa abdominal</span>
+            <div class="area-check"></div>
+          </button>
+          <button class="area-btn" onclick="toggleArea(this, 'Grasa en las rodillas')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/knees.png"
+              alt="Rodillas">
+            <span class="area-name">Grasa en las rodillas</span>
+            <div class="area-check"></div>
+          </button>
+          <button class="area-btn" onclick="toggleArea(this, 'Glúteos')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/buttocks.png"
+              alt="Glúteos">
+            <span class="area-name">Glúteos</span>
+            <div class="area-check"></div>
+          </button>
+          <button class="area-btn" onclick="toggleArea(this, 'Piernas')">
+            <img src="https://s3.harna-app.com/static_assets/images/quizes/steps/basic/target-zones-square/legs.png"
+              alt="Piernas">
+            <span class="area-name">Piernas</span>
+            <div class="area-check"></div>
+          </button>
+        </div>
+
+        <button class="continue-btn" onclick="nextQ(3)"
+          style="width:100%; margin-top:24px; border-radius:30px; background:var(--green); border:none; color:#fff; font-weight:800; padding:22px; font-size:18px;">Siguiente
+          paso</button>
+      </div>
+
+      <!-- INTERMEDIATE 1: PROBA INTERMEDIA -->
+      <div class="question-slide" data-step="4">
+        <div
+          style="text-align:center; background:var(--green-light); border-radius:20px; padding:24px; border:2px solid var(--green);">
+          <div style="font-size:40px; margin-bottom:12px;">📈</div>
+          <h2 style="font-size:22px; font-weight:800; color:var(--text); margin-bottom:8px;">¡Excelente noticia!</h2>
+          <p style="font-size:15px; line-height:1.5; color:var(--text); margin-bottom:20px;">Personas en el rango de
+            <strong id="ageDisplay">40-50</strong> años tienen un <strong style="color:var(--green-dark)">88% de
+              éxito</strong> con este protocolo.
+          </p>
+          <div
+            style="background:#fff; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:center; text-align:left; margin-bottom:20px;">
+            <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/mIYEGh0473622.png"
+              style="width:45px; height:45px; border-radius:50%;" alt="Testimonial">
+            <div>
+              <div style="font-size:12px; font-weight:800;">María G.</div>
+              <div style="font-size:11px; color:var(--green-dark); font-weight:700;">−9 kg en 6 semanas</div>
+            </div>
+          </div>
+          </div>
+          <button class="continue-btn" onclick="nextQ(4)" style="width:100%; border-radius:12px;">CONTINUAR →</button>
+        </div>
+      </div>
+
+      <!-- Q3: DOR (Mecanismo de Caminata) -->
+      <div class="question-slide" data-step="5">
+        <div class="question-step">Paso 5 de 9</div>
+        <div class="question-text">¿Cómo describirías <span style="color:var(--green)">tu situação actual?</span>
+        </div>
+        <div class="question-sub">Esto nos ayuda a calibrar la intensidad del método</div>
+        <div class="pain-list">
+          <button class="pain-btn" onclick="selectPain(this,'cuido')">
+            <span class="pain-emoji">🧘</span>
+            <span class="pain-text">Hago ejercicio y me cuido, pero mi metabolismo parece estar "bloqueado"</span>
+          </button>
+          <button class="pain-btn" onclick="selectPain(this,'cansada')">
+            <span class="pain-emoji">⚡</span>
+            <span class="pain-text">Me siento sin energía y mi cuerpo se siente "pesado" e inflamado</span>
+          </button>
+          <button class="pain-btn" onclick="selectPain(this,'barriga')">
+            <span class="pain-emoji">📉</span>
+            <span class="pain-text">Tengo acumulación de grasa rebelde que no desaparece con nada</span>
+          </button>
+          <button class="pain-btn" onclick="selectPain(this,'intenté')">
+            <span class="pain-emoji">🔄</span>
+            <span class="pain-text">He probado de todo, pero siempre recupero el peso perdido</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Q4: GATILHO -->
+      <div class="question-slide" data-step="6">
+        <div class="question-step">Paso 6 de 9</div>
+        <div class="question-text">¿Qué te hizo querer <span style="color:var(--green)">cambiar esto hoy?</span></div>
+        <div class="question-sub">Queremos entender qué te motivó a buscar una solución</div>
+        <div class="pain-list">
+          <button class="pain-btn" onclick="selectTrigger(this,'foto')">
+            <span class="pain-emoji">📸</span>
+            <span class="pain-text">Vi una foto mía y no me reconocí — fue un golpe de realidad</span>
+          </button>
+          <button class="pain-btn" onclick="selectTrigger(this,'ropa')">
+            <span class="pain-emoji">👗</span>
+            <span class="pain-text">Ya no me entra la ropa que más me gusta y eso me afecta mucho</span>
+          </button>
+          <button class="pain-btn" onclick="selectTrigger(this,'familia')">
+            <span class="pain-emoji">👨‍👩‍👧</span>
+            <span class="pain-text">Quiero tener energía para mi familia — me siento una carga</span>
+          </button>
+          <button class="pain-btn" onclick="selectTrigger(this,'medico')">
+            <span class="pain-emoji">🩺</span>
+            <span class="pain-text">Mi médico me dijo que si no cambio algo, las consecuencias serán graves</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Q5: SONHO -->
+      <div class="question-slide" data-step="7">
+        <div class="question-step">Paso 7 de 9</div>
+        <div class="question-text">¿Qué es lo que más <span style="color:var(--green)">deseas lograr?</span></div>
+        <div class="question-sub">El Método de Caminata Asiática se enfoca en resultados integrales</div>
+        <div class="dream-list">
+          <button class="dream-btn" onclick="selectDream(this,'espejo')">
+            <span class="dream-icon">✨</span>
+            <div class="dream-text">
+              <strong>Recuperar mi confianza</strong>
+              <span>Sentirme bien al mirarme al espejo cada mañana</span>
+            </div>
+          </button>
+          <button class="dream-btn" onclick="selectDream(this,'ropa')">
+            <span class="dream-icon">👗</span>
+            <div class="dream-text">
+              <strong>Usar la ropa que amo</strong>
+              <span>Volver a usar mis jeans y vestidos favoritos</span>
+            </div>
+          </button>
+          <button class="dream-btn" onclick="selectDream(this,'energia')">
+            <span class="dream-icon">⚡</span>
+            <div class="dream-text">
+              <strong>Vitalidad total</strong>
+              <span>Tener energía pura para mi familia y proyectos</span>
+            </div>
+          </button>
+          <button class="dream-btn" onclick="selectDream(this,'control')">
+            <span class="dream-icon">🧘</span>
+            <div class="dream-text">
+              <strong>Paz y Equilibrio</strong>
+              <span>Sentir que controlo mi cuerpo y mi salud</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERMEDIATE 2: TRANSFORMACIÓN -->
+      <div class="question-slide" data-step="8">
+        <div style="text-align:center;">
+          <h2 style="font-size:22px; font-weight:800; margin-bottom:16px;">Visualiza tu <span
+              style="color:var(--green)">Transformación</span></h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
+            <div style="border-radius:12px; overflow:hidden; border:2px solid #eee;">
+              <div style="background:#eee; font-size:10px; font-weight:800; padding:4px;">AHORA</div>
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/qScGcF5669181.jpeg"
+                style="width:100%; filter:grayscale(1);" alt="Antes">
+            </div>
+            <div style="border-radius:12px; overflow:hidden; border:2px solid var(--green);">
+              <div style="background:var(--green); color:#fff; font-size:10px; font-weight:800; padding:4px;">28
+                DÍAS</div>
+              <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/uSMhyk5737338.jpeg"
+                style="width:100%;" alt="Después">
+            </div>
+          </div>
+          <p style="font-size:14px; color:var(--gray); margin-bottom:24px;">Estás a solo un paso de comenzar este
+            cambio real.</p>
+          <button class="continue-btn" onclick="nextQ(8)" style="width:100%; border-radius:12px;">FINALIZAR
+            ANÁLISIS →</button>
+        </div>
+      </div>
+
+      <!-- Q6: PESOS -->
+      <div class="question-slide" data-step="9">
+        <div class="question-step">Paso FINAL</div>
+        <div class="question-text">Tu punto de partida y tu meta</div>
+        <div class="question-sub">Con esto calculamos exactamente cuánto puedes perder</div>
+        <div class="slider-row">
+          <div class="slider-box">
+            <div class="slider-box-label">Peso actual</div>
+            <div class="slider-value" id="wCurrent">70</div>
+            <div class="slider-unit">kg</div>
+            <input type="range" class="slider-input" id="sliderCurrent" min="45" max="150" value="70"
+              oninput="updateWeights()">
+          </div>
+          <div class="slider-box">
+            <div class="slider-box-label">Peso ideal</div>
+            <div class="slider-value" id="wTarget">60</div>
+            <div class="slider-unit">kg</div>
+            <input type="range" class="slider-input" id="sliderTarget" min="40" max="130" value="60"
+              oninput="updateWeights()">
+          </div>
+        </div>
+        <div class="result-preview">
+          <div class="rp-label">🎯 Vas a perder</div>
+          <div class="rp-number" id="rpKg">6</div>
+          <div class="rp-sub">kg en tus primeros <strong style="color:#fff">28 días</strong></div>
+        </div>
+        <button class="continue-btn" onclick="startLoading()">Ver mi plan personalizado →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== LOADING ===================== -->
+  <div id="loading-section">
+    <!-- Brand header -->
+    <div class="loading-brand">
+      <span class="loading-brand-name">Caminata Asiática</span>
+    </div>
+
+    <!-- Circular progress ring -->
+    <div class="loading-ring-wrap">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle class="loading-ring-bg" cx="90" cy="90" r="80" />
+        <circle class="loading-ring-fill" id="loadingRing" cx="90" cy="90" r="80" />
+      </svg>
+      <div class="loading-pct-label" id="loadingPct">0%</div>
+    </div>
+
+    <div class="loading-title" id="loadingTitle">Finalizando...</div>
+
+    <ul class="loading-steps">
+      <li class="loading-step" id="ls1"><span class="check"></span> Revisando tus respuestas...</li>
+      <li class="loading-step" id="ls2"><span class="check"></span> Analizando tu perfil...</li>
+      <li class="loading-step" id="ls3"><span class="check"></span> Creando tu plan personalizado...</li>
+    </ul>
+  </div>
+
+  <!-- ===================== SALES PAGE ===================== -->
+  <div id="sales-section">
+    <!-- STICKY TOP BAR -->
+    <div
+      style="position:sticky;top:0;z-index:150;background:#1a1a1a;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div style="color:#9dc9b0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">🔥
+          81%
+          descuento reservado</div>
+        <div style="color:#fff;font-size:18px;font-weight:900;line-height:1" id="stickyCountdown">14:59</div>
+      </div>
+      <a href="https://pay.hotmart.com/F104912185J?sck=HOTMART_PRODUCT_PAGE&off=nnnskh15&hotfeature=32&_gl=1*ailaj2*_gcl_aw*R0NMLjE3NzM0NTc5OTMuQ2p3S0NBanc2ODdOQmhCNEVpd0FRNjQ1ZGlVSk1PR2hVb0p5Ny1vOEMwWUdKSk5JbnRhVHBwVWpRZXpnR1BJZHREcFczeFdYb3VFdnpob0NPNUVRQXZEX0J3RQ..*_gcl_au*MjA2NTk0NTg1OC4xNzczNDQ2MTE2*FPAU*MjA2NTk0NTg1OC4xNzczNDQ2MTE2*_ga*MTYxMzEyNzczLjE3NzM0NDYxMTU.*_ga_GQH2V1F11Q*czE3NzM1NDMxODAkbzgkZzEkdDE3NzM1NDQ3NzUkajYwJGwwJGg3ODM5MDgyODY.&bid=1773544779528"
+        style="background:linear-gradient(135deg,#3db87a,#2d9960);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0">OBTENER
+        MI PLAN →</a>
+    </div>
+
+    <!-- HERO PREMIUN: ANTES Y DESPUÉS HUMANO -->
+    <div class="yg-hero">
+      <div style="padding:24px 20px 16px;">
+        <div style="font-size:24px;font-weight:900;line-height:1.2;margin-bottom:8px">Tu plan de <span
+            style="color:var(--green)">Caminata Asiática</span> está listo</div>
+        <div style="font-size:14px;color:var(--gray);line-height:1.4">Basado en tus respuestas, hemos diseñado un
+          protocolo que se adapta perfectamente a tu metabolismo.</div>
+      </div>
+
+      <div class="yg-ba-grid">
+        <div class="yg-ba-item">
+          <span class="yg-ba-label before">Ahora</span>
+          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=300&h=400&q=80"
+            class="yg-ba-img" alt="Antes">
+          <div class="yg-ba-weight">
+            <div class="yg-ba-weight-card">
+              <span class="yg-ba-weight-label">Peso actual</span>
+              <span class="yg-ba-weight-val" id="ygWeightNow">70 kg</span>
+            </div>
+          </div>
+        </div>
+        <div class="yg-ba-item">
+          <span class="yg-ba-label after">En 28 días</span>
+          <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=300&h=400&q=80"
+            class="yg-ba-img" alt="Después">
+          <div class="yg-ba-weight">
+            <div class="yg-ba-weight-card" style="border:1.5px solid var(--green)">
+              <span class="yg-ba-weight-label">Meta</span>
+              <span class="yg-ba-weight-val" style="color:var(--green)" id="ygWeightGoal">62 kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICING STACK -->
+      <div class="yg-pricing-stack" id="pricingStack">
+        <div
+          style="text-align:left;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--gray);margin-bottom:8px;padding-left:4px">
+          Selecciona tu plan:</div>
+
+        <!-- OPCIÓN 1: MENSUAL -->
+        <a href="#" class="yg-pricing-card" onclick="selectPricing(this, 1)">
+          <div class="yg-radio"></div>
+          <div class="yg-plan-info">
+            <span class="yg-plan-name">Plan de 1 Mes</span>
+            <span class="yg-plan-sub">Renovación mensual</span>
+          </div>
+          <div class="yg-plan-price">
+            <span class="yg-price-main">$25.99</span>
+          </div>
+        </a>
+
+        <!-- OPCIÓN 2: TRIAL (LA QUE MÁS CONVIERTE) -->
+        <a href="#" class="yg-pricing-card popular selected" onclick="selectPricing(this, 2)">
+          <div class="yg-popular-tag">Más Popular</div>
+          <div class="yg-radio"></div>
+          <div class="yg-plan-info">
+            <span class="yg-plan-name">Prueba de 4 semanas</span>
+            <span class="yg-plan-sub">Plan de choque acelerado</span>
+          </div>
+          <div class="yg-plan-price">
+            <span class="yg-price-main" style="color:var(--green)">$10.50</span>
+            <span class="yg-price-old">$39.99</span>
+          </div>
+        </a>
+
+        <!-- OPCIÓN 3: 6 MESES -->
+        <a href="#" class="yg-pricing-card" onclick="selectPricing(this, 3)">
+          <div class="yg-radio"></div>
+          <div class="yg-plan-info">
+            <span class="yg-plan-name">Plan de 6 Meses</span>
+            <span class="yg-plan-sub">Resultados a largo plazo</span>
+          </div>
+          <div class="yg-plan-price">
+            <span class="yg-price-main">$41.99</span>
+            <span class="yg-price-old">$120.00</span>
+          </div>
+        </a>
+      </div>
+
+      <div style="padding:0 20px;">
+        <button class="continue-btn" style="box-shadow: 0 10px 25px rgba(61,184,122,0.4);"
+          onclick="goToCheckout()">OBTENER MI PLAN →</button>
+      </div>
+    </div>
+
+
+    <!-- GRID DE ENTREGÁVEIS (YogaGo Style) -->
+    <div class="yg-deliverables">
+      <div style="font-size:22px;font-weight:900;margin-bottom:24px;text-align:center">Lo que está incluido</div>
+      <div class="yg-grid">
+        <div class="yg-grid-item">
+          <span class="yg-grid-val">28</span>
+          <span class="yg-grid-label">Días de plan personalizado paso a paso</span>
+        </div>
+        <div class="yg-grid-item">
+          <span class="yg-grid-val">650+</span>
+          <span class="yg-grid-label">Videos y rutinas de yoga adaptadas</span>
+        </div>
+        <div class="yg-grid-item">
+          <span class="yg-grid-val">50+</span>
+          <span class="yg-grid-label">Recetas quema-grasa saludables</span>
+        </div>
+        <div class="yg-grid-item">
+          <span class="yg-grid-val">4</span>
+          <span class="yg-grid-label">Bonos exclusivos incluidos hoy</span>
+        </div>
+        <div class="yg-grid-item">
+          <span class="yg-grid-val">99%</span>
+          <span class="yg-grid-label">De éxito en mujeres de +40 años</span>
+        </div>
+        <div class="yg-grid-item">
+          <span class="yg-grid-val">&lt;10</span>
+          <span class="yg-grid-label">Minutos para activar tu metabolismo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCKUP Y MOBILE VALUE -->
+    <div class="yg-mockup-section">
+      <div style="font-size:20px;font-weight:800;margin-bottom:12px">Para llevar contigo</div>
+      <p style="font-size:14px;color:var(--gray);margin-bottom:24px">Accede a tu plan desde cualquier dispositivo, en
+        cualquier momento.</p>
+      <img src="https://media.atomicatpages.net/u/48ItQpeeHGRTuEXfzOGzdTpzuh02/Pictures/iKxUun5611110.png"
+        style="width:100%;max-width:320px;" alt="Apps">
+
+      <div class="yg-badges">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+          alt="App Store">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PERFIL PERSONALIZADO — ecos das respostas do quiz -->
+  <div id="perfilBlock"
+    style="display:none;background:#f8faff;border:1.5px solid #d1d5db;border-radius:14px;padding:16px;margin:0 20px 20px;max-width:480px;box-sizing:border-box">
+  </div>
+
+  </a>
+  <div class="buy-sub">🔒 Pago 100% seguro · Acceso al protocolo en menos de 5 minutos</div>
+
+  <!-- GARANTIA GRANDE -->
+  <div
+    style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--green);border-radius:16px;padding:20px;margin:16px 0;text-align:center">
+    <div style="font-size:48px;margin-bottom:8px">🛡️</div>
+    <div style="font-size:16px;font-weight:900;color:var(--green-dark);margin-bottom:6px">Garantía Total de 30
+      Días</div>
+    <div style="font-size:13px;color:var(--text);line-height:1.6;margin-bottom:10px">Si en los próximos
+      <strong>30
+        días</strong> no ves resultados, te devolvemos el <strong>100% de tu dinero</strong> — sin preguntas,
+      sin
+      formularios, sin drama.
+    </div>
+    <div style="background:#fff;border-radius:10px;padding:10px;font-size:12px;color:var(--green-dark);font-weight:700">
+      📧 Solo escríbenos y listo. Tu riesgo es CERO.
+    </div>
+  </div>
+
+  <div class="guarantee" style="display:none">
+    <div class="guarantee-icon">🛡️</div>
+    <div class="guarantee-text">
+      <strong>Garantía 30 días — sin preguntas</strong>
+      Si no ves resultados, te devolvemos el 100% de tu dinero.
+    </div>
+  </div>
+  <div class="payment-icons" style="margin-top:14px">
+    <span class="pi">VISA</span>
+    <span class="pi">Mastercard</span>
+    <span class="pi">PayPal</span>
+    <span class="pi">Mercado Pago</span>
+    <span class="pi">Stripe</span>
+  </div>
+  </div>
+  </div>
+
+  <div class="faq-section">
+    <div class="section-title" style="margin-bottom:16px">Preguntas <span>frecuentes</span></div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Necesito experiencia en yoga? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">No. Empezamos desde cero. Si puedes caminar, puedes hacer este programa.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Funciona si tengo dolor de rodillas o espalda? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Sí. Es de muy bajo impacto. Miles de personas con dolor articular lo usan porque no exige
+        saltos ni movimientos bruscos.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Cómo recibo el plan? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Recibes un email con acceso inmediato a tu protocolo completo en menos de 5 minutos.
+        Funciona
+        en cualquier dispositivo, sin internet.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">¿Hay cobros mensuales? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">No. Es un pago único de $9 USD. Sin suscripciones, sin renovaciones automáticas. Lo pagas
+        una
+        vez y es tuyo para siempre.</div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <div class="final-cta-title">Tu cuerpo puede cambiar.<br>La pregunta es: ¿cuándo empiezas?</div>
+    <div class="final-cta-sub">El plan cuesta menos que un café. Los resultados duran para siempre.</div>
+    <a href="https://pay.hotmart.com/F104912185J?sck=HOTMART_PRODUCT_PAGE&off=nnnskh15&hotfeature=32&_gl=1*ailaj2*_gcl_aw*R0NMLjE3NzM0NTc5OTMuQ2p3S0NBanc2ODdOQmhCNEVpd0FRNjQ1ZGlVSk1PR2hVb0p5Ny1vOEMwWUdKSk5JbnRhVHBwVWpRZXpnR1BJZHREcFczeFdYb3VFdnpob0NPNUVRQXZEX0J3RQ..*_gcl_au*MjA2NTk0NTg1OC4xNzczNDQ2MTE2*FPAU*MjA2NTk0NTg1OC4xNzczNDQ2MTE2*_ga*MTYxMzEyNzczLjE3NzM0NDYxMTU.*_ga_GQH2V1F11Q*czE3NzM1NDMxODAkbzgkZzEkdDE3NzM1NDQ3NzUkajYwJGwwJGg3ODM5MDgyODY.&bid=1773544779528"
+      class="final-buy-btn" id="finalBuyBtn"
+      onclick="if(window.fbq){ fbq('track', 'InitiateCheckout', { value: 9.00, currency: 'USD' }); console.log('FB Pixel: InitiateCheckout'); }">Empezar
+      ahora por
+      $9 →</a>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 El Truco del Yoga. Todos los derechos reservados.</p>
+    <p><a href="#">Privacidad</a> · <a href="#">Términos</a> · <a href="#">Contacto</a></p>
+    <p style="margin-top:6px;font-size:10px;color:#9ca3af">Los resultados pueden variar. No es sustituto de
+      asesoramiento médico profesional.</p>
+  </div>
+  </div>
+
+  <!-- STICKY BOTTOM BAR (aparece al hacer scroll en la página de ventas) -->
+  <div class="sticky-cta" id="stickyCta">
+    <div class="sticky-cta-inner">
+      <div class="sticky-cta-text">
+        <div class="sticky-cta-title">Empieza tu transformación hoy</div>
+        <div class="sticky-cta-price">Kit completo · Solo $9 · Sin suscripción</div>
+      </div>
+      <a href="https://pay.hotmart.com/F104912185J?sck=HOTMART_PRODUCT_PAGE&off=nnnskh15&hotfeature=32&_gl=1*ailaj2*_gcl_aw*R0NMLjE3NzM0NTc5OTMuQ2p3S0NBanc2ODdOQmhCNEVpd0FRNjQ1ZGlVSk1PR2hVb0p5Ny1vOEMwWUdKSk5JbnRhVHBwVWpRZXpnR1BJZHREcFczeFdYb3VFdnpob0NPNUVRQXZEX0J3RQ..*_gcl_au*MjA2NTk0NTg1OC4xNzczNDQ2MTE2*FPAU*MjA2NTk0NTg1OC4xNzczNDQ2MTE2*_ga*MTYxMzEyNzczLjE3NzM0NDYxMTU.*_ga_GQH2V1F11Q*czE3NzM1NDMxODAkbzgkZzEkdDE3NzM1NDQ3NzUkajYwJGwwJGg3ODM5MDgyODY.&bid=1773544779528"
+        class="sticky-cta-btn" id="stickyBtn"
+        onclick="if(window.fbq){ fbq('track', 'InitiateCheckout', { value: 9.00, currency: 'USD' }); console.log('FB Pixel: InitiateCheckout'); }">
+        Quiero esto →
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================== UPSELL ===================== -->
+  <div id="upsell-section">
+    <div class="upsell-urgency">
+      ✅ ¡Tu Kit El Truco del Yoga ya está confirmado!<br>
+      Antes de acceder — tenemos algo especial para ti.
+    </div>
+
+    <div class="upsell-hero">
+      <div class="upsell-wait">¡Espera un segundo!</div>
+      <div class="upsell-headline">
+        Tu kit de 28 días está listo.<br>
+        Pero hay mujeres que pierden<br>
+        <span>el doble — en el doble de tiempo.</span>
+      </div>
+      <div class="upsell-sub">
+        Las que completan los 28 días y siguen con el <strong>Protocolo Intensivo 56 Días</strong> llegan a su peso
+        ideal de verdad — sin efecto rebote, sin mesetas.
+      </div>
+    </div>
+
+    <!-- BRIDGE — conecta o kit principal ao upsell -->
+    <div
+      style="background:#f0fdf4;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 20px 20px;max-width:440px;margin-left:auto;margin-right:auto">
+      <div
+        style="font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">
+        📦 Ya tienes en tu kit:</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.7">
+        ✅ Protocolo Principal 28 Días<br>
+        ✅ Guía de las 7 Respiraciones<br>
+        ✅ Plan de Alimentación Sin Hambre<br>
+        ✅ Diario de Transformación
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:0 20px 6px;max-width:480px;margin:0 auto">
+      <div style="font-size:13px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.4px">⬇️
+        Agrega ahora por solo $28 más:</div>
+    </div>
+
+    <div class="upsell-box">
+      <div class="upsell-box-title">🚀 Protocolo Intensivo 56 Días — Aceleración Total</div>
+      <ul class="upsell-includes">
+        <li><span class="ui-icon">📋</span><span><strong>Protocolo Extendido 56 Días</strong> — rutinas progresivas
+            que
+            evolucionan cuando los 28 días ya sean fáciles</span></li>
+        <li><span class="ui-icon">🔥</span><span><strong>Protocolo Anti-Meseta</strong> — qué hacer exactamente
+            cuando
+            el cuerpo se estanca y deja de bajar</span></li>
+        <li><span class="ui-icon">🧘</span><span><strong>12 Rutinas Avanzadas de Respiración</strong> — nivel 2 del
+            mecanismo hormonal para acelerar resultados</span></li>
+        <li><span class="ui-icon">🥗</span><span><strong>Guía Anti-Inflamatoria LATAM</strong> — 30 recetas fáciles
+            con
+            ingredientes de tu región que potencian la quema</span></li>
+        <li><span class="ui-icon">📞</span><span><strong>Soporte prioritario por WhatsApp</strong> — respuesta en
+            menos
+            de 24h si tienes dudas durante el protocolo</span></li>
+      </ul>
+    </div>
+
+    <div class="upsell-price-wrap">
+      <div class="upsell-old-price">Valor normal: $97 USD</div>
+      <div class="upsell-price"><sup>$</sup>37</div>
+      <div class="upsell-price-note">Un solo pago · Se entrega junto con tu kit de 28 días</div>
+      <a href="YOUR_UPSELL_CHECKOUT_LINK_HERE" class="upsell-yes-btn">
+        ✅ SÍ — QUIERO EL PROTOCOLO COMPLETO → $37
+      </a>
+      <button class="upsell-no-btn" onclick="goToThankYou()">
+        No gracias, prefiero solo los 28 días por ahora
+      </button>
+    </div>
+
+    <div class="upsell-proof">
+      <div class="upsell-proof-text">"Hice los 28 días y bajé 8 kg. Luego agregué el intensivo de 56 días y en total
+        bajé 19 kg en 3 meses. El protocolo anti-meseta me salvó en la semana 5. Vale cada centavo."</div>
+      <div class="upsell-proof-author">— Ana P., 49 años 🇲🇽 Guadalajara · −19 kg en 3 meses</div>
+    </div>
+  </div>
+
+  <!-- ===================== THANK YOU ===================== -->
+  <div id="thankyou-section"
+    style="display:none;min-height:100vh;background:#fff;flex-direction:column;align-items:center;padding:40px 20px 60px;max-width:480px;margin:0 auto">
+
+    <!-- Confirmação -->
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:64px;margin-bottom:12px">🎉</div>
+      <div style="font-size:22px;font-weight:900;color:var(--text);margin-bottom:8px">¡Tu protocolo está confirmado!
+      </div>
+      <div style="font-size:14px;color:var(--gray);line-height:1.6">Tomaste la mejor decisión para tu cuerpo.<br>En
+        menos de 5 minutos recibes todo en tu email.</div>
+    </div>
+
+    <!-- O que elas receberam -->
+    <div
+      style="width:100%;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--green);border-radius:16px;padding:20px;margin-bottom:20px">
+      <div
+        style="font-size:12px;font-weight:800;color:var(--green-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">
+        📦 Lo que está llegando a tu email:</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span
+            style="font-size:18px">📋</span><span><strong>Protocolo Principal 28 Días</strong></span></div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span
+            style="font-size:18px">🫁</span><span><strong>Guía de las 7 Respiraciones Anti-Cortisol</strong></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span
+            style="font-size:18px">🥗</span><span><strong>Plan de Alimentación Sin Hambre</strong></span></div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)"><span
+            style="font-size:18px">📊</span><span><strong>Diario de Transformación Personal</strong></span></div>
+      </div>
+    </div>
+
+    <!-- Próximos pasos -->
+    <div style="width:100%;background:#f9fafb;border-radius:16px;padding:20px;margin-bottom:20px">
+      <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:12px">✅ Tus próximos 3 pasos:</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div
+            style="width:28px;height:28px;background:var(--green);border-radius:50%;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            1</div>
+          <div style="font-size:13px;color:var(--text);line-height:1.5"><strong>Revisa tu email ahora</strong> —
+            busca
+            el asunto "Tu protocolo El Truco del Yoga". Si no aparece, revisa Spam.</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div
+            style="width:28px;height:28px;background:var(--green);border-radius:50%;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            2</div>
+          <div style="font-size:13px;color:var(--text);line-height:1.5"><strong>Descarga el protocolo</strong> y
+            guárdalo en tu teléfono para tener acceso sin internet.</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div
+            style="width:28px;height:28px;background:var(--green);border-radius:50%;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            3</div>
+          <div style="font-size:13px;color:var(--text);line-height:1.5"><strong>Empieza hoy con el Día 1</strong> —
+            solo
+            20 minutos. Las mujeres que empiezan el mismo día que compran tienen 3x más resultados.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerta spam -->
+    <div
+      style="width:100%;background:#fff8e1;border:1.5px solid #f59e0b;border-radius:12px;padding:14px;display:flex;gap:10px;align-items:flex-start;margin-bottom:24px">
+      <span style="font-size:20px;flex-shrink:0">📧</span>
+      <div style="font-size:12px;color:#78350f;line-height:1.6">Si no ves el email en 5 minutos, revisa la carpeta
+        de
+        <strong>Spam o Promociones</strong>. A veces los emails de Hotmart llegan ahí la primera vez.
+      </div>
+    </div>
+
+    <!-- Mensagem motivacional final -->
+    <div style="text-align:center;padding:0 10px">
+      <div style="font-size:16px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:6px">"El mejor
+        momento
+        para empezar fue ayer.<br>El segundo mejor momento es <span style="color:var(--green)">ahora.</span>"</div>
+      <div style="font-size:12px;color:var(--gray)">— Te vemos en 28 días con tu transformación 💚</div>
+    </div>
+
+  </div>
+
+  <script>
+    // ============ ANDROID / LOW-END DEVICE OPTIMIZATIONS ============
+    (function () {
+      // 1. Lazy-load todas as imagens abaixo do fold (exceto quiz que já tem eager)
+      document.querySelectorAll('img:not([loading])').forEach(function (img) {
+        img.loading = 'lazy';
+        img.decoding = 'async';
+      });
+
+      // 2. Detectar conexão lenta (2G/3G comum no LATAM) e desativar animações pesadas
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        var slow = conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g' || conn.saveData === true;
+        if (slow) {
+          document.documentElement.classList.add('slow-conn');
+        }
+      }
+
+      // 3. Detectar Android para ajustes específicos
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        document.documentElement.classList.add('android');
+        // No Android, scrollTo instantâneo é mais suave que smooth (evita jank)
+        window._smoothScroll = false;
+      } else {
+        window._smoothScroll = true;
+      }
+    })();
+
+    // Helper: scroll instantâneo em Android (evita jank), suave no iOS/Desktop
+    function scrollTop() {
+      window.scrollTo({ top: 0, behavior: window._smoothScroll ? 'smooth' : 'instant' });
+    }
+
+    // ============ STATE ============
+    window.userGender = 'Mujer';
+    window.userAge = '';
+    window.userGoal = 'peso';
+    window.userWeight = 70;
+    window.userTarget = 60;
+    window.kgResult = 6;
+
+    // ============ GEOLOCALIZAÇÃO CIDADE (banner vermelho) ============
+    // Atrasado em 3 segundos para não competir com o Pixel/Vídeo
+    function loadGeo() {
+      try {
+        fetch('https://ipapi.co/json/')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            var city = d.city || d.region || '';
+            if (city) {
+              var el = document.getElementById('userCity');
+              if (el) el.textContent = city;
+              var el2 = document.getElementById('urgCity');
+              if (el2) el2.textContent = city;
+            }
+          }).catch(function () { });
+      } catch (e) { }
+    }
+    setTimeout(loadGeo, 3000);
+
+    // ============ LAZY LOAD VSL VIDEO ============
+    // Garante que o Pixel dispare antes de carregar 60MB de vídeo
+    (function () {
+      setTimeout(function () {
+        var video = document.getElementById('vslVideo');
+        if (video) {
+          console.log('Performance: Carregando vídeo (Lazy Load)...');
+          video.src = 'vsl.mp4';
+          video.load();
+          // Tenta dar play automático silencioso
+          var playPromise = video.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(function (error) {
+              console.log("Autoplay bloqueado (esperado):", error);
+            });
+          }
+        }
+      }, 2500); // 2.5 segundos de folga para o Pixel
+    })();
+
+    // Contador de vagas — diminui lentamente para criar escassez
+    (function () {
+      var spots = 47;
+      var el = document.getElementById('spotsLeft');
+      if (!el) return;
+      // Diminui 1 vaga a cada 2-4 minutos aleatoriamente
+      function decreaseSpot() {
+        if (spots > 3) {
+          spots--;
+          el.textContent = spots;
+        }
+        // Próxima diminuição: 2 a 4 minutos (120000-240000ms)
+        var next = 120000 + Math.random() * 120000;
+        setTimeout(decreaseSpot, next);
+      }
+      // Começa depois de 90 segundos
+      setTimeout(decreaseSpot, 90000);
+    })();
+
+    // ============ VSL → QUIZ ============
+    function startQuiz() {
+      if (window.fbq) {
+        fbq('trackCustom', 'QuizStarted');
+        console.log('FB Pixel: QuizStarted');
+      }
+      document.getElementById('vsl-section').style.display = 'none';
+      document.getElementById('quiz-section').style.display = 'block';
+      scrollTop();
+    }
+
+    // ============ PROGRESS ============
+    var totalSteps = 9;
+    function updateProgress(step) {
+      var pct = Math.round((step / totalSteps) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressPct').textContent = pct + '%';
+    }
+
+    // ============ NAVIGATION ============
+    function nextQ(fromStep) {
+      if (window.fbq) {
+        fbq('trackCustom', 'QuizStep' + fromStep);
+        console.log('FB Pixel: QuizStep' + fromStep);
+      }
+      var current = document.querySelector('[data-step="' + fromStep + '"]');
+      var next = document.querySelector('[data-step="' + (fromStep + 1) + '"]');
+      if (current) current.classList.remove('active');
+      if (next) {
+        next.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateProgress(fromStep + 1);
+      }
+    }
+
+    // ============ GENDER ============
+    var agePhotosMujer = [
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&h=200&q=80',
+      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80',
+      'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&h=200&q=80',
+      'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&h=200&q=80'
+    ];
+    var agePhotosHombre = [
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=80',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80',
+      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&h=200&q=80',
+      'https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=200&h=200&q=80'
+    ];
+    function selectGender(btn, val) {
+      window.userGender = val;
+      document.querySelectorAll('.photo-gender-card').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      var photos = val === 'Hombre' ? agePhotosHombre : agePhotosMujer;
+      for (var i = 0; i < 4; i++) {
+        var img = document.getElementById('aImg' + i);
+        if (img) img.src = photos[i];
+      }
+      setTimeout(function () { nextQ(2); }, 300);
+    }
+
+    // ============ AGE ============
+    function selectAge(btn, val) {
+      window.userAge = val;
+      document.querySelectorAll('.age-photo-card').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      var ageDisp = document.getElementById('ageDisplay');
+      if (ageDisp) ageDisp.textContent = val;
+      setTimeout(function () { nextQ(2); }, 280);
+    }
+
+    // ============ TARGET AREAS ============
+    window.selectedAreas = [];
+    function toggleArea(btn, val) {
+      var idx = window.selectedAreas.indexOf(val);
+      if (idx > -1) {
+        window.selectedAreas.splice(idx, 1);
+        btn.classList.remove('selected');
+      } else {
+        window.selectedAreas.push(val);
+        btn.classList.add('selected');
+      }
+      // Reset toggle if any unselected
+      document.getElementById('allBodyToggle').checked = (window.selectedAreas.length === 7);
+    }
+
+    function toggleAllAreas(input) {
+      var isChecked = input.checked;
+      var items = ['Papada', 'Brazos flácidos', 'Pechos caídos', 'Grasa abdominal', 'Grasa en las rodillas', 'Glúteos', 'Piernas'];
+      window.selectedAreas = isChecked ? [...items] : [];
+
+      document.querySelectorAll('#targetAreasList .area-btn').forEach(function (btn) {
+        if (isChecked) btn.classList.add('selected');
+        else btn.classList.remove('selected');
+      });
+    }
+    // Q6 agora é o slider — botão de continue chama startLoading direto
+
+    // ============ PAIN (Q3) ============
+    function selectPain(btn, val) {
+      window.userPain = val;
+      document.querySelectorAll('.pain-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      setTimeout(function () { nextQ(5); }, 320);
+    }
+
+    // ============ TRIGGER (Q4) ============
+    function selectTrigger(btn, val) {
+      window.userTrigger = val;
+      document.querySelectorAll('[onclick^="selectTrigger"]').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      setTimeout(function () { nextQ(6); }, 320);
+    }
+
+    // ============ DREAM (Q5) ============
+    function selectDream(btn, val) {
+      window.userDream = val;
+      document.querySelectorAll('.dream-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      setTimeout(function () { nextQ(7); }, 320);
+    }
+
+    // ============ GOAL (mantido para compatibilidade) ============
+    function selectGoal(btn, val) {
+      window.userGoal = val;
+      document.querySelectorAll('.goal-card').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      setTimeout(function () { nextQ(7); }, 320);
+    }
+
+    // ============ WEIGHT SLIDERS ============
+    // Throttle com rAF para não travar no Android durante o drag
+    var _weightsRAF = null;
+    function updateWeights() {
+      if (_weightsRAF) return;
+      _weightsRAF = requestAnimationFrame(function () {
+        _weightsRAF = null;
+        _doUpdateWeights();
+      });
+    }
+    function _doUpdateWeights() {
+      var cur = parseInt(document.getElementById('sliderCurrent').value);
+      var tar = parseInt(document.getElementById('sliderTarget').value);
+      window.userWeight = cur;
+      window.userTarget = tar;
+      document.getElementById('wCurrent').textContent = cur;
+      document.getElementById('wTarget').textContent = tar;
+      var diff = Math.max(0, cur - tar);
+      var kg = Math.min(diff, Math.max(3, Math.round(diff * 0.55)));
+      if (kg < 2) kg = 2;
+      window.kgResult = kg;
+      document.getElementById('rpKg').textContent = kg;
+    }
+    updateWeights();
+
+    // ============ LOADING ============
+    function startLoading() {
+      // Force update weights from sliders to ensure window.userWeight is sync'd
+      _doUpdateWeights();
+
+      if (window.fbq) {
+        fbq('trackCustom', 'QuizFinished');
+        console.log('FB Pixel: QuizFinished');
+      }
+      document.getElementById('quiz-section').style.display = 'none';
+      document.getElementById('loading-section').style.display = 'flex';
+      scrollTop();
+
+      var ring = document.getElementById('loadingRing');
+      var pct = document.getElementById('loadingPct');
+      var circumference = 502; // 2 * π * 80
+
+      var steps = ['ls1', 'ls2', 'ls3'];
+      var pcts = [35, 70, 100];
+      var i = 0;
+
+      function setProgress(p) {
+        var offset = circumference * (1 - p / 100);
+        ring.style.strokeDashoffset = offset;
+        pct.textContent = p + '%';
+      }
+
+      function tick() {
+        if (i < steps.length) {
+          setProgress(pcts[i]);
+          var el = document.getElementById(steps[i]);
+          if (el) { el.classList.add('done'); el.querySelector('.check').textContent = '✓'; }
+          i++;
+          setTimeout(tick, 750);
+        } else {
+          setTimeout(showSales, 500);
+        }
+      }
+      setTimeout(tick, 400);
+    }
+
+    // ============ PERSONALIZATION ============
+    function personalizeContent() {
+      var pain = window.userPain || '';
+      var trigger = window.userTrigger || '';
+      var dream = window.userDream || '';
+      var age = window.userAge || '';
+
+      // --- Headline maps (innerHTML — pode ter tags) ---
+      var headlineMap = {
+        cuido: 'Tu cuerpo <em>no</em> está en contra de ti —<br>solo necesita <span style="color:var(--green)">el truco correcto</span>',
+        cansada: 'Tu energía puede volver —<br>este es el <span style="color:var(--green)">plan exacto para lograrlo</span>',
+        barriga: 'Ya sabemos por qué la barriga no cede —<br>y <span style="color:var(--green)">esto lo cambia todo</span>',
+        intenté: 'No fallaste tú — fallaron los métodos.<br>Esto es <span style="color:var(--green)">completamente diferente</span>'
+      };
+
+      // --- Emotional bridge maps ---
+      var bridgeMap = {
+        'cuido': 'Te cuidas y vigilas lo que comes, pero el peso no baja. No es tu culpa — es que tu metabolismo está en "modo ahorro". La Caminata Asiática utiliza movimientos específicos para "desbloquear" esa energía atrapada.',
+        'cansada': 'Ese agotamiento constante no es falta de voluntad — es inflamación celular. El Método de Caminata Asiática activa la circulación y el drenaje natural de tu cuerpo, devolviéndote la vitalidad desde el primer día.',
+        'barriga': 'La grasa rebelde después de los 35 tiene una raíz hormonal clara. Este método asiático ataca el origen del problema: regula las hormonas del estrés que causan la hinchazón abdominal persistente.',
+        'intenté': 'Has probado de todo y tu cuerpo se ha vuelto resistente. Pero existe una "puerta trasera" metabólica — una técnica de caminata que activa la quema de grasa sin necesidad de ejercicios extenuantes.'
+      };
+
+      // --- CTA button maps ---
+      var ctaMap = {
+        espejo: '¡Quiero volver a reconocerme en el espejo! →',
+        ropa: '¡Quiero ponerme esa ropa con confianza! →',
+        energia: '¡Quiero recuperar mi energía ahora! →',
+        control: '¡Quiero tomar el control de mi cuerpo! →'
+      };
+
+      // --- Age-specific copy ---
+      var ageCopyMap = {
+        '40-49': '⚡ A los 40, el cortisol y el metabolismo lento son tus mayores enemigos. El Método de Caminata Asiática los combate en solo 20 minutos — reactivando tu quema de grasa natural.',
+        '50+': '🌸 Durante y después de la menopausia, el cuerpo se resiste a las dietas tradicionales. Este método ancestral fue diseñado para equilibrar tu energía y desinflamar tu cuerpo de forma natural.'
+      };
+
+      // --- Apply headline ---
+      var headlineEl = document.getElementById('salesMainHeadline');
+      if (headlineEl && headlineMap[pain]) {
+        headlineEl.innerHTML = headlineMap[pain];
+      }
+
+      // --- Apply emotional bridge ---
+      var bridgeEl = document.getElementById('salesEmotionalBridge');
+      if (bridgeEl && bridgeMap[pain]) {
+        bridgeEl.textContent = bridgeMap[pain];
+      }
+
+      // --- Apply age copy block ---
+      var ageCopyEl = document.getElementById('salesAgeCopy');
+      if (ageCopyEl && ageCopyMap[age]) {
+        ageCopyEl.textContent = ageCopyMap[age];
+        ageCopyEl.style.display = 'block';
+      }
+
+      // --- Apply CTA text to final and sticky buttons ---
+      var ctaText = ctaMap[dream];
+      if (ctaText) {
+        var finalBtn = document.getElementById('finalBuyBtn');
+        if (finalBtn) finalBtn.textContent = ctaText;
+        var stickyBtn = document.getElementById('stickyBtn');
+        if (stickyBtn) stickyBtn.textContent = ctaText;
+      }
+
+      // --- Build "Tu Perfil" block ---
+      var perfilEl = document.getElementById('perfilBlock');
+      if (perfilEl) {
+        var painTexts = {
+          cuido: 'Me cuido pero el peso no baja',
+          cansada: 'Me siento cansada y sin energía',
+          barriga: 'La barriga crece aunque como poco',
+          intenté: 'Ya lo intenté y siempre vuelvo igual'
+        };
+        var triggerTexts = {
+          foto: 'Vi una foto mía y no me reconocí',
+          ropa: 'Ya no me entra la ropa que más me gusta',
+          familia: 'Quiero tener energía para mi familia',
+          medico: 'Mi médico me dijo que debo cambiar algo'
+        };
+        var dreamTexts = {
+          espejo: 'Volver a reconocerme en el espejo',
+          ropa: 'Ponerme cualquier ropa con confianza',
+          energia: 'Tener energía para todo el día',
+          control: 'Sentir que por fin tomé el control'
+        };
+        var ageTexts = {
+          '18-29': '18–29 años', '30-39': '30–39 años',
+          '40-49': '40–49 años', '50+': '50+ años'
+        };
+
+        var rows = '';
+        if (pain) rows += '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #e5e7eb"><span style="font-size:16px;flex-shrink:0">🔴</span><div><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px">Tu situación actual</div><div style="font-size:13px;color:#1a1a2e;font-weight:600">' + (painTexts[pain] || pain) + '</div></div></div>';
+        if (trigger) rows += '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #e5e7eb"><span style="font-size:16px;flex-shrink:0">⚡</span><div><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px">Lo que te motivó hoy</div><div style="font-size:13px;color:#1a1a2e;font-weight:600">' + (triggerTexts[trigger] || trigger) + '</div></div></div>';
+        if (dream) rows += '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #e5e7eb"><span style="font-size:16px;flex-shrink:0">✨</span><div><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px">Tu meta personal</div><div style="font-size:13px;color:#1a1a2e;font-weight:600">' + (dreamTexts[dream] || dream) + '</div></div></div>';
+        if (age) rows += '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0"><span style="font-size:16px;flex-shrink:0">📅</span><div><div style="font-size:10px;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px">Tu grupo de edad</div><div style="font-size:13px;color:#1a1a2e;font-weight:600">' + (ageTexts[age] || age) + '</div></div></div>';
+
+        if (rows) {
+          perfilEl.innerHTML =
+            '<div style="font-size:12px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">📋 Tu análisis personalizado</div>' +
+            '<div style="font-size:11px;color:#6b7280;margin-bottom:10px">Basado en tus respuestas, creamos este plan específicamente para ti</div>' +
+            rows;
+          perfilEl.style.display = 'block';
+        }
+      }
+    }
+
+    // ============ SALES PAGE ============
+    function showSales() {
+      if (window.fbq) {
+        fbq('track', 'ViewContent', { content_name: 'Oferta Yoga Caminhando', value: 9.00, currency: 'USD' });
+        console.log('FB Pixel: ViewContent (Oferta)');
+      }
+      document.getElementById('loading-section').style.display = 'none';
+      document.getElementById('sales-section').style.display = 'block';
+      currentSection = 'sales';
+      scrollTop();
+      var kg = window.kgResult || 6;
+      document.getElementById('heroKg').textContent = kg;
+      document.getElementById('statKg').textContent = kg;
+      document.getElementById('btnKg').textContent = kg;
+      if (window.userTarget) { var st = document.getElementById('statTarget'); if (st) st.textContent = window.userTarget + ' kg'; }
+      updateBeforeAfter();
+      personalizeContent();
+      // Urgency message by goal
+      var msgs = {
+        peso: '¡Perderás ' + kg + ' kg en tus primeros 28 días!',
+        energia: '¡Tu plan de renovación de energía está listo!',
+        dolor: '¡Tu protocolo para desinflamar el cuerpo está listo!',
+        cuerpo: '¡Tu plan de tonificación asiática está listo!'
+      };
+      var urgEl = document.getElementById('urgencyText');
+      if (urgEl && msgs[window.userGoal]) urgEl.textContent = msgs[window.userGoal];
+      // Update buy button href with kg
+      startCountdown();
+    }
+
+    // ============ COUNTDOWN ============
+    function startCountdown() {
+      var total = 14 * 60 + 59;
+      var interval = setInterval(function () {
+        if (total <= 0) { clearInterval(interval); return; }
+        total--;
+        var m = Math.floor(total / 60);
+        var s = total % 60;
+        var sStr = s < 10 ? '0' + s : s;
+        var els = ['cdMin', 'cdSec', 'stickyCountdown'];
+        var el;
+        el = document.getElementById('cdMin'); if (el) el.textContent = m;
+        el = document.getElementById('cdSec'); if (el) el.textContent = sStr;
+        el = document.getElementById('stickyCountdown'); if (el) el.textContent = m + ':' + sStr;
+      }, 1000);
+    }
+
+    // ============ BEFORE/AFTER DATA ============
+    function updateBeforeAfter() {
+      var now = window.userWeight || 70;
+      var goal = window.userTarget || 62;
+      var age = parseInt(window.userAge) || 45;
+      var h = 1.63; // altura média mulher LATAM
+
+      // BMI
+      var bmiNow = (now / (h * h)).toFixed(1);
+      var bmiGoal = (goal / (h * h)).toFixed(1);
+
+      // % Gordura (fórmula Deurenberg — mulheres)
+      var bfNow = Math.round(1.20 * bmiNow + 0.23 * age - 5.4);
+      var bfGoal = Math.round(1.20 * bmiGoal + 0.23 * age - 5.4);
+      bfNow = Math.max(15, Math.min(55, bfNow));
+      bfGoal = Math.max(15, Math.min(50, bfGoal));
+
+      var el;
+      // New YogaGo IDs
+      el = document.getElementById('ygWeightNow'); if (el) el.textContent = now + ' kg';
+      el = document.getElementById('ygWeightGoal'); if (el) el.textContent = goal + ' kg';
+
+      // Old IDs (keeping for safety if elements still exist)
+      el = document.getElementById('baWeightNow'); if (el) el.textContent = now + ' kg';
+      el = document.getElementById('baWeightGoal'); if (el) el.textContent = goal + ' kg';
+      el = document.getElementById('baBfNow'); if (el) el.textContent = bfNow + '%';
+      el = document.getElementById('baBfGoal'); if (el) el.textContent = bfGoal + '%';
+      el = document.getElementById('baBmiNow'); if (el) el.textContent = bmiNow;
+      el = document.getElementById('baBmiGoal'); if (el) el.textContent = bmiGoal;
+    }
+
+    // ============ YOGAGO PRICING LOGIC ============
+    var selectedPlanId = 2; // Default popular plan
+    var planLinks = {
+      1: 'https://pay.hotmart.com/F104912185J?off=nnnskh15&sck=Tier_Monthly', // $25.99 placeholder
+      2: 'https://pay.hotmart.com/F104912185J?off=nnnskh15&sck=Tier_Trial_4wk', // $10.50 (Currently using the same for all, user should update)
+      3: 'https://pay.hotmart.com/F104912185J?off=nnnskh15&sck=Tier_6Months' // $41.99 placeholder
+    };
+
+    function selectPricing(element, planId) {
+      selectedPlanId = planId;
+      document.querySelectorAll('.yg-pricing-card').forEach(function (card) {
+        card.classList.remove('selected');
+      });
+      element.classList.add('selected');
+
+      // Track event if needed
+      if (window.fbq) {
+        fbq('trackCustom', 'SelectedPlan', { plan: planId });
+      }
+    }
+
+    function goToCheckout() {
+      var link = planLinks[selectedPlanId];
+      // Append tracking info or UTMs if needed
+      window.location.href = link;
+    }
+
+    // ============ UPSELL (mostrado após clique no botão de compra) ============
+    // Para usar upsell real: redirecionar após confirmação de pagamento
+    // Para simular: descomente abaixo e adicione onclick ao buy-btn
+    /*
+    document.getElementById('mainBuyBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('sales-section').style.display = 'none';
+      document.getElementById('upsell-section').style.display = 'block';
+      currentSection = 'upsell';
+      scrollTop();
+    });
+    */
+
+    function goToThankYou() {
+      document.getElementById('upsell-section').style.display = 'none';
+      var ty = document.getElementById('thankyou-section');
+      ty.style.display = 'flex';
+      scrollTop();
+    }
+
+    // ============ FAQ ============
+    function toggleFaq(item) {
+      var a = item.querySelector('.faq-a');
+      var t = item.querySelector('.faq-toggle');
+      var isOpen = a.classList.contains('open');
+      document.querySelectorAll('.faq-a').forEach(function (el) { el.classList.remove('open'); });
+      document.querySelectorAll('.faq-toggle').forEach(function (el) { el.textContent = '+'; });
+      if (!isOpen) { a.classList.add('open'); t.textContent = '−'; }
+    }
+
+    // ============ STICKY CTA ============
+    // Só aparece quando o usuário está na sales-section
+    var currentSection = 'quiz'; // rastreia a seção ativa
+
+    (function () {
+      var stickyCta = document.getElementById('stickyCta');
+      var shown = false;
+      window.addEventListener('scroll', function () {
+        // Só mostra se estiver na sales page
+        if (currentSection !== 'sales') {
+          if (shown) { stickyCta.classList.remove('visible'); shown = false; }
+          return;
+        }
+        var scrolled = window.scrollY > 300;
+        if (scrolled && !shown) { stickyCta.classList.add('visible'); shown = true; }
+        else if (!scrolled && shown) { stickyCta.classList.remove('visible'); shown = false; }
+      }, { passive: true });
+    })();
+
+    // ============ UNMUTE VSL ============
+    function unmuteVSL() {
+      var video = document.getElementById('vslVideo');
+      var btn = document.getElementById('unmuteBtn');
+      if (video) { video.muted = false; video.play(); }
+      if (btn) btn.style.display = 'none';
+    }
+
+    // ============ PÓS-COMPRA — detecta URL params da Hotmart ============
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+
+      // Lead pagou o $9 → mostrar upsell
+      if (params.get('compra') === 'ok') {
+        document.getElementById('vsl-section').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('sales-section').style.display = 'none';
+        document.getElementById('upsell-section').style.display = 'block';
+        currentSection = 'upsell';
+        scrollTop();
+        return;
+      }
+
+      // Lead pagou o $37 (upsell) → mostrar thank you
+      if (params.get('upsell') === 'ok') {
+        document.getElementById('vsl-section').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('sales-section').style.display = 'none';
+        document.getElementById('upsell-section').style.display = 'none';
+        var ty = document.getElementById('thankyou-section');
+        ty.style.display = 'flex';
+        currentSection = 'thankyou';
+        scrollTop();
+        return;
+      }
+
+      // Lead clicou "No gracias" no upsell → thank you sem upsell
+      if (params.get('skip') === 'upsell') {
+        document.getElementById('vsl-section').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'none';
+        document.getElementById('loading-section').style.display = 'none';
+        document.getElementById('sales-section').style.display = 'none';
+        document.getElementById('upsell-section').style.display = 'none';
+        var ty2 = document.getElementById('thankyou-section');
+        ty2.style.display = 'flex';
+        currentSection = 'thankyou';
+        scrollTop();
+        return;
+      }
+    })();
+
+    // ============ INIT ============
+    // Forçar visibilidade do Quiz e esconder VSL (garante que o CSS não seja ignorado/sobrescrito)
+    document.getElementById('vsl-section').style.display = 'none';
+    document.getElementById('quiz-section').style.display = 'block';
+
+    updateProgress(1);
+
+    // Pixel: QuizStarted
+    if (window.fbq) {
+      fbq('trackCustom', 'QuizStarted');
+      console.log('FB Pixel: QuizStarted');
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "yoga-caminando",
+  "version": "1.0.0",
+  "description": "Yoga Caminhando Landing Page",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
